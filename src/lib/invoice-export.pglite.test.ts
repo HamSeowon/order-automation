@@ -24,7 +24,7 @@ const G2 = "22222222-2222-4222-8222-222222222222";
 async function addOrder(db: PGlite, group: string, product: string) {
   await db.query(
     `insert into public.orders (order_group_id, name, phone, addr1, product_name, color, size, vendor)
-     values ($1, '김민서', '010-2194-8913', '서울 강서구 화곡로 55', $2, '블랙', '66', '디')`,
+     values ($1, '김민서', '010-0000-0126', '서울 강서구 화곡로 55', $2, '블랙', '66', '디')`,
     [group, product],
   );
 }

@@ -148,7 +148,7 @@ describe("source tag on the last line → vendor", () => {
   it("multi-character known tag is the vendor, not the name (contact before the products)", () => {
     const o = one(`한민서
 경북 경주시 대안길 37 동천참마을 533호
-010-9448-3499
+010-0000-0135
 
 
 보내는사람 이가은
@@ -160,14 +160,14 @@ describe("source tag on the last line → vendor", () => {
 
 
 수정`);
-    expect(o).toMatchObject({ name: "한민서", phone: "010-9448-3499", vendor: "수정", newTag: false });
+    expect(o).toMatchObject({ name: "한민서", phone: "010-0000-0135", vendor: "수정", newTag: false });
     expect(o.productText).toContain("지포어 레이어드 랩스커트");
   });
 
   it("tag on the line right after a one-line order", () => {
     const o = one(`지포* [ G / F ] 매장판제품 HYBRID HOOD (WOMEN)   사이즈 : 66
 
-박서준   010-8943-5677   인천 남동구 서창남순환로 7 (서창동, 이편한세상서창) 1823-2026
+박서준   010-0000-0144   인천 남동구 서창남순환로 7 (서창동, 이편한세상서창) 1823-2026
 
 
 골마`);
@@ -180,7 +180,7 @@ describe("source tag on the last line → vendor", () => {
     const o = one(`지포어바이저
 
 경남 창원시 마산회원구 내서읍 호원로211-4 코오롱 9차547동105호
-정서준 01055183049
+정서준 01000000146
 
 새우버거
 
@@ -190,7 +190,7 @@ describe("source tag on the last line → vendor", () => {
 
   it("product lines after the contact (before the tag) stay with the order", () => {
     const o = one(`권하은
-01058987894
+01000000172
 
 
 인천남구노적산로16 두산위브아파트226동986호
@@ -214,7 +214,7 @@ PO53690
 라이트그레이 77 사이즈
 
 최지우
-010 5715 8415
+010 0000 0127
 세종시 연서면 연서로75-59
 
 티
@@ -225,7 +225,7 @@ PO53690
 
   it("an address with no road number doesn't swallow the tag", () => {
     const o = one(`인천 송도 마리나베이 410동 9751호
-서하은 010 6356 2120
+서하은 010 0000 0169
 
 리더`);
     expect(o).toMatchObject({ name: "서하은", addr1: "인천 송도 마리나베이", addr2: "410동 9751호", vendor: "리더" });
@@ -235,21 +235,21 @@ PO53690
     ["k", "K"],
     ["폐리", "페리"],
   ])("typo %s → %s", (typo, tag) => {
-    expect(one(`블랙 66\n\n김민서 01021948913\n서울 강서구 견본로 56\n\n${typo}`).vendor).toBe(tag);
+    expect(one(`블랙 66\n\n김민서 01000000126\n서울 강서구 견본로 56\n\n${typo}`).vendor).toBe(tag);
   });
 
   it("an unknown short last line after name+phone+address is a tag candidate (flagged)", () => {
-    expect(one(`그레이 100\n\n정예린\n010-3963-0701\n\n경기도 구리시 인창동43 인창해모로 614동9067호\n\n당`)).toMatchObject({
+    expect(one(`그레이 100\n\n정예린\n010-0000-0193\n\n경기도 구리시 인창동43 인창해모로 614동9067호\n\n당`)).toMatchObject({
       name: "정예린", vendor: "당", newTag: true,
     });
   });
 
   it("not a tag: a size on the last line, a longer remark, or a quantity", () => {
-    expect(one(`대구 중구 대신동 동산상가\n4층9열5호\n박하은010 2394 1426\n\n100`)).toMatchObject({ vendor: "", productText: "100" });
-    expect(one(`네이비100\n\n조지우010-1595-4395\n경기도 안양시 동안구 흥안대로560번길 84\n\n장터 누락!!!`)).toMatchObject({
+    expect(one(`대구 중구 대신동 동산상가\n4층9열5호\n박하은010 0000 0159\n\n100`)).toMatchObject({ vendor: "", productText: "100" });
+    expect(one(`네이비100\n\n조지우010-0000-0178\n경기도 안양시 동안구 흥안대로560번길 84\n\n장터 누락!!!`)).toMatchObject({
       vendor: "", note: "장터 누락!!!",
     });
-    expect(one(`동네언니\n01088909237\n\n전남 순천시해룡면 매안5길74-4\n\n마스터바니[MASTER BUNNY] 방울 모자\n\n1개`).vendor).toBe("");
+    expect(one(`동네언니\n01000000171\n\n전남 순천시해룡면 매안5길74-4\n\n마스터바니[MASTER BUNNY] 방울 모자\n\n1개`).vendor).toBe("");
   });
 
   it("several tagged orders in one paste: the tag closes each order", () => {
@@ -260,7 +260,7 @@ PO53690
 브라운55
 
 김민서
-010-2194-8913
+010-0000-0126
 인천 미추홀구 낙섬동로7(금호타운)24동3175호
 
 오늘 꼭 보내주세요
@@ -269,7 +269,7 @@ PO53690
 
 그레이 66
 
-박하은 010 2394 1426
+박하은 010 0000 0159
 대구 수성구 청수로469  9394동549호
 
 장`);
@@ -284,22 +284,22 @@ PO53690
 // Phone formats seen in the combined order chat (digits are fake)
 describe("phone numbers", () => {
   it.each([
-    ["010 2194 8913", "010-2194-8913"],
-    ["010-2194-8913", "010-2194-8913"],
-    ["01021948913", "010-2194-8913"],
-    ["010.2194.8913", "010-2194-8913"],
-    ["010  2194  8913", "010-2194-8913"],
-    ["010. 2194. 8913", "010-2194-8913"],
-    ["010- 2194 8913", "010-2194-8913"],
-    ["010 -2194-8913.", "010-2194-8913"],
-    ["010.2194-8913", "010-2194-8913"],
-    ["010 21948913", "010-2194-8913"],
-    ["010~2194~8913", "010-2194-8913"],
-    ["010ㆍ2194ㆍ8913", "010-2194-8913"],
-    ["+821021948913", "010-2194-8913"],
-    ["+82 10-2194-8913", "010-2194-8913"],
+    ["010 0000 0126", "010-0000-0126"],
+    ["010-0000-0126", "010-0000-0126"],
+    ["01000000126", "010-0000-0126"],
+    ["010.0000.0126", "010-0000-0126"],
+    ["010  0000  0126", "010-0000-0126"],
+    ["010. 0000. 0126", "010-0000-0126"],
+    ["010- 0000 0126", "010-0000-0126"],
+    ["010 -0000-0126.", "010-0000-0126"],
+    ["010.0000-0126", "010-0000-0126"],
+    ["010 00000126", "010-0000-0126"],
+    ["010~0000~0126", "010-0000-0126"],
+    ["010ㆍ0000ㆍ0126", "010-0000-0126"],
+    ["+821000000126", "010-0000-0126"],
+    ["+82 10-0000-0126", "010-0000-0126"],
     ["011-123-4567", "011-123-4567"],
-    ["070-4123-5678", "070-4123-5678"],
+    ["070-0000-0197", "070-0000-0197"],
     ["02-123-4567", "02-123-4567"],
     ["02 1234 5678", "02-1234-5678"],
     ["031.123.4567", "031-123-4567"],
@@ -317,27 +317,27 @@ describe("phone numbers", () => {
   });
 
   it("name glued to the number, or an opening parenthesis in between", () => {
-    expect(segmentOrders("김하은010 9500 9364\n평택시 고덕국제2로 704")[0]).toMatchObject({ name: "김하은", phone: "010-9500-9364" });
-    expect(segmentOrders("경기 광주시 송정동 광주대로399\n720/7896\n강민서 (01021431123\n\n디")[0]).toMatchObject({
-      name: "강민서", phone: "010-2143-1123", vendor: "디",
+    expect(segmentOrders("김하은010 0000 0157\n평택시 고덕국제2로 704")[0]).toMatchObject({ name: "김하은", phone: "010-0000-0157" });
+    expect(segmentOrders("경기 광주시 송정동 광주대로399\n720/7896\n강민서 (01000000130\n\n디")[0]).toMatchObject({
+      name: "강민서", phone: "010-0000-0130", vendor: "디",
     });
   });
 
   it("two numbers: the first is the phone, the others go to the note", () => {
-    expect(segmentOrders("김민서 010-2194-8913 / 070-4123-5678\n서울 강서구 견본로 56")[0]).toMatchObject({
-      phone: "010-2194-8913", note: "다른 번호 070-4123-5678",
+    expect(segmentOrders("김민서 010-0000-0126 / 070-0000-0197\n서울 강서구 견본로 56")[0]).toMatchObject({
+      phone: "010-0000-0126", note: "다른 번호 070-0000-0197",
     });
-    expect(segmentOrders("김민서\n010-2194-8913\n010 5715 8415\n서울 강서구 견본로 56\n\n디")[0]).toMatchObject({
-      name: "김민서", phone: "010-2194-8913", note: "다른 번호 010-5715-8415", vendor: "디",
+    expect(segmentOrders("김민서\n010-0000-0126\n010 0000 0127\n서울 강서구 견본로 56\n\n디")[0]).toMatchObject({
+      name: "김민서", phone: "010-0000-0126", note: "다른 번호 010-0000-0127", vendor: "디",
     });
   });
 
   it.each([
-    ["010-2194-8913", null],
+    ["010-0000-0126", null],
     ["02-123-4567", null],
     ["0505-123-4567", null],
     ["", null],
-    ["010-219-8913", "010 번호는 11자리여야 합니다 (지금 10자리)"],
+    ["010-000-0198", "010 번호는 11자리여야 합니다 (지금 10자리)"],
     ["031-123-456", "전화번호 자릿수를 확인하세요 (지금 9자리)"],
     ["없음", "전화번호에 숫자가 없습니다"],
   ])("phoneWarning(%j) → %j", (phone, expected) => {
@@ -355,33 +355,33 @@ describe("names and labels", () => {
 
   it("■ label format, with the phone inside the 주문자 value", () => {
     expect(one(`■ 발주
-■ 주문자 :윤서준 /010 5715 8415
+■ 주문자 :윤서준 /010 0000 0127
 ■ 상품명 :타이틀리스트 로고 장식 소가죽 자동벨트
 ■ 수량 : 1
 ■ 배송지 : 울산 남구 두왕로187번길 22 한솔그린빌 A동 제 5층 제 552호
 
-티`)).toMatchObject({ name: "윤서준", phone: "010-5715-8415", addr1: "울산 남구 두왕로187번길 22", vendor: "티" });
+티`)).toMatchObject({ name: "윤서준", phone: "010-0000-0127", addr1: "울산 남구 두왕로187번길 22", vendor: "티" });
   });
 
   it("받는이 / 보내는이 blocks: the sender is not the recipient", () => {
     const o = one(`블랙 30 1개
 
 받는이
-서서준   010-7028-7336
+서서준   010-0000-0154
 충남 아산시 한마음로655-24 모종블랑루체 6702동 5236호
 
 보내는이
 마루샵 (조민호)
 
 마`);
-    expect(o).toMatchObject({ name: "서서준", phone: "010-7028-7336", vendor: "마", note: "" });
+    expect(o).toMatchObject({ name: "서서준", phone: "010-0000-0154", vendor: "마", note: "" });
     expect(o.raw).toContain("마루샵 (조민호)");
   });
 
   it("보내는사람 on one line between the contact and the products is ignored", () => {
     const o = one(`한민서
 경북 경주시 대안길 37 동천참마을 533호
-010-9448-3499
+010-0000-0135
 
 보내는사람 이가은
 
@@ -399,11 +399,11 @@ describe("names and labels", () => {
 
 ✔받는사람
 *이름:조민서.
-*연락처:010 -5647-0837.
+*연락처:010 -0000-0131.
 *주소:
  경기도 남양주시 다산순환로 461 자이폴라리스아파트 4707동7678호
 
-동`)).toMatchObject({ name: "조민서", phone: "010-5647-0837", addr1: "경기도 남양주시 다산순환로 461", vendor: "동" });
+동`)).toMatchObject({ name: "조민서", phone: "010-0000-0131", addr1: "경기도 남양주시 다산순환로 461", vendor: "동" });
   });
 
   it("받으시는분 / 받을사람: markers before the name", () => {
@@ -411,7 +411,7 @@ describe("names and labels", () => {
 
 받으시는분
 윤하은
-010 9896 0030
+010 0000 0164
 서울 종로구 자하문로 290-37  유원빌라 4동 856호
 
 디`)).toMatchObject({ name: "윤하은", vendor: "디" });
@@ -421,9 +421,9 @@ describe("names and labels", () => {
 경기도 의왕시 오전동 해모로아파트
 600동1496호
 신지우
-01043539251
+01000000186
 
-디`)).toMatchObject({ name: "신지우", phone: "010-4353-9251", vendor: "디" });
+디`)).toMatchObject({ name: "신지우", phone: "010-0000-0186", vendor: "디" });
   });
 
   it.each([
@@ -434,12 +434,12 @@ describe("names and labels", () => {
     ["하늘분식 조서준", "조서준", "하늘분식"],
     ["김 수희", "김수희", ""],
   ])("name line %s → name %s, note %j", (line, name, note) => {
-    expect(one(`그레이 66\n\n${line}\n010-2194-8913\n서울 강서구 견본로 56\n\n디`)).toMatchObject({ name, note, vendor: "디" });
+    expect(one(`그레이 66\n\n${line}\n010-0000-0126\n서울 강서구 견본로 56\n\n디`)).toMatchObject({ name, note, vendor: "디" });
   });
 
   it("color words and 주소변경 are not names", () => {
-    expect(one(`크림\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디`).name).toBe("김민서");
-    expect(one(`라이트그레이 66 1개\n\n받는이\n주소변경\n경북 구미시 봉곡동105-2 블루마린\n오서준 01021916434\n\n마`)).toMatchObject({
+    expect(one(`크림\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디`).name).toBe("김민서");
+    expect(one(`라이트그레이 66 1개\n\n받는이\n주소변경\n경북 구미시 봉곡동105-2 블루마린\n오서준 01000000153\n\n마`)).toMatchObject({
       name: "오서준", vendor: "마",
     });
   });
@@ -463,23 +463,23 @@ describe("names and labels", () => {
 describe("name on the same line as the address", () => {
   it.each([
     [
-      "사우스케이프  [SC] 벨트백 플리츠 스커트**\n\n세피아77\n\n\n광주 서구 풍암신흥로 50 광명메이루즈 614동 4455호 최민서. 01062489842\n\n장",
-      { name: "최민서", phone: "010-6248-9842", addr1: "광주 서구 풍암신흥로 50", addr2: "광명메이루즈 614동 4455호", vendor: "장" },
+      "사우스케이프  [SC] 벨트백 플리츠 스커트**\n\n세피아77\n\n\n광주 서구 풍암신흥로 50 광명메이루즈 614동 4455호 최민서. 01000000129\n\n장",
+      { name: "최민서", phone: "010-0000-0129", addr1: "광주 서구 풍암신흥로 50", addr2: "광명메이루즈 614동 4455호", vendor: "장" },
     ],
     [
-      "<남은수량 빅 세일> 지포* [ G / F ] 매장판 PLEATED SKIRT (WOMEN)   사이즈 : 66\n\n오지우   010-9250-6977   인천 연수구 랜드마크로 459 (송도동, 더샵 송도 마리나베이) 480동 463호\n\n골마",
-      { name: "오지우", phone: "010-9250-6977", addr1: "인천 연수구 랜드마크로 459", vendor: "골마" },
+      "<남은수량 빅 세일> 지포* [ G / F ] 매장판 PLEATED SKIRT (WOMEN)   사이즈 : 66\n\n오지우   010-0000-0183   인천 연수구 랜드마크로 459 (송도동, 더샵 송도 마리나베이) 480동 463호\n\n골마",
+      { name: "오지우", phone: "010-0000-0183", addr1: "인천 연수구 랜드마크로 459", vendor: "골마" },
     ],
     [
-      "전북 전주시 완산구 효자동4가 농소8길7 푸른대문집 장하은 010 7086 5439\n\n\n사우스버킷 네이비\n\n라라",
+      "전북 전주시 완산구 효자동4가 농소8길7 푸른대문집 장하은 010 0000 0165\n\n\n사우스버킷 네이비\n\n라라",
       { name: "장하은", addr1: "전북 전주시 완산구 효자동4가 농소8길7", addr2: "푸른대문집", vendor: "라라" },
     ],
     [
-      "광주광역시 북구 연제동7-9번지 헤어하나(별이네)010.7815-8473\n\n장",
-      { name: "헤어하나", note: "(별이네)", phone: "010-7815-8473", vendor: "장" },
+      "광주광역시 북구 연제동7-9번지 헤어하나(별이네)010.0000-0149\n\n장",
+      { name: "헤어하나", note: "(별이네)", phone: "010-0000-0149", vendor: "장" },
     ],
     [
-      "1435. 55사이즈\n\n전북완주군 봉동읍 둔산9로399 렉시안906동 1305호 김서준\n010 3414 1427\n\n디",
+      "1435. 55사이즈\n\n전북완주군 봉동읍 둔산9로399 렉시안906동 1305호 김서준\n010 0000 0142\n\n디",
       { name: "김서준", addr1: "전북완주군 봉동읍 둔산9로399", addr2: "렉시안906동 1305호", vendor: "디" },
     ],
   ])("%#", (text, expected) => {
@@ -489,27 +489,27 @@ describe("name on the same line as the address", () => {
   });
 
   it("a name right after a product line, followed by the phone", () => {
-    const [o] = segmentOrders("지포어 [ G / F ] 매장판\nSCOTCH MG4X2(WOMEN)\n235\n강예린\n010-1557-8130\n경기도 이천시 이여로 226번길 226-9\n\n디");
-    expect(o).toMatchObject({ name: "강예린", phone: "010-1557-8130", vendor: "디" });
+    const [o] = segmentOrders("지포어 [ G / F ] 매장판\nSCOTCH MG4X2(WOMEN)\n235\n강예린\n010-0000-0194\n경기도 이천시 이여로 226번길 226-9\n\n디");
+    expect(o).toMatchObject({ name: "강예린", phone: "010-0000-0194", vendor: "디" });
     expect(o.productText).toContain("235");
   });
 
   it("a 2-character word ending an address line is not taken as a name", () => {
-    const [o] = segmentOrders("박지우\n\n010 6427 9189\n\n충남 아산시 선장면 삼봉로 38-5 사계\n\n장");
+    const [o] = segmentOrders("박지우\n\n010 0000 0175\n\n충남 아산시 선장면 삼봉로 38-5 사계\n\n장");
     expect(o).toMatchObject({ name: "박지우", addr2: "사계" });
   });
 });
 
 describe("name label holding something else", () => {
   it("성함: with the address (and the name at the end) → address + name", () => {
-    expect(segmentOrders("성함: 전남무안군삼향읍남악3로 27번길9 805호 김민서\n010-2194-8913\n\n디")[0]).toMatchObject({
-      name: "김민서", phone: "010-2194-8913", addr1: "전남무안군삼향읍남악3로 27번길9", vendor: "디",
+    expect(segmentOrders("성함: 전남무안군삼향읍남악3로 27번길9 805호 김민서\n010-0000-0126\n\n디")[0]).toMatchObject({
+      name: "김민서", phone: "010-0000-0126", addr1: "전남무안군삼향읍남악3로 27번길9", vendor: "디",
     });
   });
 
   it("받는분주소 / 핸폰 are labels, not names", () => {
-    expect(segmentOrders("김민서\n핸폰: 010-2194-8913\n받는분주소: 서울 강서구 견본로 56\n\n디")[0]).toMatchObject({
-      name: "김민서", phone: "010-2194-8913", addr1: "서울 강서구 견본로 56", vendor: "디",
+    expect(segmentOrders("김민서\n핸폰: 010-0000-0126\n받는분주소: 서울 강서구 견본로 56\n\n디")[0]).toMatchObject({
+      name: "김민서", phone: "010-0000-0126", addr1: "서울 강서구 견본로 56", vendor: "디",
     });
   });
 });
@@ -545,20 +545,20 @@ describe("address recognition", () => {
     ["대구 중구 대신동 동산상가 4층9열5호", "대구 중구 대신동", "동산상가 4층9열5호"],
     ["인천 송도 마리나베이 410동 9751호", "인천 송도 마리나베이", "410동 9751호"],
   ])("%s", (addr, addr1, addr2) => {
-    expect(one(`블랙 66\n\n김민서\n010-2194-8913\n${addr}\n\n디`)).toMatchObject({ name: "김민서", addr1, addr2, vendor: "디" });
+    expect(one(`블랙 66\n\n김민서\n010-0000-0126\n${addr}\n\n디`)).toMatchObject({ name: "김민서", addr1, addr2, vendor: "디" });
   });
 
   it("받는주소 without a colon, and a postal-code line of its own", () => {
-    expect(one(`후드티 xl 105\n\n신민서 010-4815-4772\n우편번호  87797\n받는주소 서울시 은평구 연서로83길88 576동 5221호\n\n띠`)).toMatchObject({
+    expect(one(`후드티 xl 105\n\n신민서 010-0000-0140\n우편번호  87797\n받는주소 서울시 은평구 연서로83길88 576동 5221호\n\n띠`)).toMatchObject({
       name: "신민서", addr1: "서울시 은평구 연서로83길88", addr2: "576동 5221호", vendor: "띠",
     });
   });
 
   it("'입니다~' at the end is dropped; a door code goes to the note", () => {
-    expect(one(`네이비55\n\n김수희\n010 5422 5963\n경기도 오산시 죽담로441, 호반써밋라포레 436동 8054호입니다~\n\n디`)).toMatchObject({
+    expect(one(`네이비55\n\n김수희\n010 0000 0138\n경기도 오산시 죽담로441, 호반써밋라포레 436동 8054호입니다~\n\n디`)).toMatchObject({
       addr1: "경기도 오산시 죽담로441", addr2: "호반써밋라포레 436동 8054호",
     });
-    expect(one(`김민서 010-2194-8913\n울산 남구 두왕로187번길 22 한솔그린빌 A동 552호 (공동비번 #0000#\n\n티`)).toMatchObject({
+    expect(one(`김민서 010-0000-0126\n울산 남구 두왕로187번길 22 한솔그린빌 A동 552호 (공동비번 #0000#\n\n티`)).toMatchObject({
       addr2: "한솔그린빌 A동 552호", note: "(공동비번 #0000#",
     });
   });
@@ -578,19 +578,19 @@ describe("addressNeedsCheck", () => {
 
 describe("address recognition — more real shapes", () => {
   it("road name with ○가길", () => {
-    expect(segmentOrders("그레이\n\n장서준\n010.2155.0057\n서울시 양천구 목동중앙남로4가길 40, 의담탑스빌 770호\n\n디")[0]).toMatchObject({
+    expect(segmentOrders("그레이\n\n장서준\n010.0000.0150\n서울시 양천구 목동중앙남로4가길 40, 의담탑스빌 770호\n\n디")[0]).toMatchObject({
       addr1: "서울시 양천구 목동중앙남로4가길 40", addr2: "의담탑스빌 770호",
     });
   });
 
   it("shop name glued to the province", () => {
-    expect(segmentOrders("0402. 검2개\n\n카페모아경남 통영시 죽림4로 42-74\n상가 455호\n01050616108\n카페모아\n\n디")[0]).toMatchObject({
+    expect(segmentOrders("0402. 검2개\n\n카페모아경남 통영시 죽림4로 42-74\n상가 455호\n01000000185\n카페모아\n\n디")[0]).toMatchObject({
       name: "카페모아", addr1: "경남 통영시 죽림4로 42-74", addr2: "상가 455호", vendor: "디",
     });
   });
 
   it("building-name lines right under a road address continue it", () => {
-    expect(segmentOrders("경기 광주시 송정동 광주대로399\n중흥S클라스 파크뷰\n720/7896\n강민서 (01021431123\n\n디")[0]).toMatchObject({
+    expect(segmentOrders("경기 광주시 송정동 광주대로399\n중흥S클라스 파크뷰\n720/7896\n강민서 (01000000130\n\n디")[0]).toMatchObject({
       name: "강민서", addr1: "경기 광주시 송정동 광주대로399", addr2: "중흥S클라스 파크뷰 720/7896", vendor: "디",
     });
   });
@@ -598,17 +598,17 @@ describe("address recognition — more real shapes", () => {
 
 describe("address and label edge cases (real shapes)", () => {
   it("a remark in parentheses under the address is a note, not part of the address", () => {
-    expect(segmentOrders("베이지 66\n\n받으시는분\n윤하은\n010 9896 0030\n서울 종로구 자하문로 290-37  유원빌라 4동 856호\n(검수 잘해서 보내주세요.)\n\n디")[0]).toMatchObject({
+    expect(segmentOrders("베이지 66\n\n받으시는분\n윤하은\n010 0000 0164\n서울 종로구 자하문로 290-37  유원빌라 4동 856호\n(검수 잘해서 보내주세요.)\n\n디")[0]).toMatchObject({
       addr2: "유원빌라 4동 856호", note: "(검수 잘해서 보내주세요.)", vendor: "디",
     });
   });
 
   it("numbered labels and labels with a period", () => {
-    expect(segmentOrders("1.성함 : 김민서\n2.주소 : 서울 강서구 견본로 56 3층\n3. 01021948913\n\n디")[0]).toMatchObject({
-      name: "김민서", phone: "010-2194-8913", addr1: "서울 강서구 견본로 56", addr2: "3층", vendor: "디",
+    expect(segmentOrders("1.성함 : 김민서\n2.주소 : 서울 강서구 견본로 56 3층\n3. 01000000126\n\n디")[0]).toMatchObject({
+      name: "김민서", phone: "010-0000-0126", addr1: "서울 강서구 견본로 56", addr2: "3층", vendor: "디",
     });
-    expect(segmentOrders("그레이 66\n\n성함. 김민서\n주소. 서울 강서구 견본로 56 3층\n번호. 01021948913\n\n디")[0]).toMatchObject({
-      name: "김민서", phone: "010-2194-8913", addr1: "서울 강서구 견본로 56", vendor: "디",
+    expect(segmentOrders("그레이 66\n\n성함. 김민서\n주소. 서울 강서구 견본로 56 3층\n번호. 01000000126\n\n디")[0]).toMatchObject({
+      name: "김민서", phone: "010-0000-0126", addr1: "서울 강서구 견본로 56", vendor: "디",
     });
   });
 });

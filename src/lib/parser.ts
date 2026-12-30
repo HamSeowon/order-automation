@@ -467,7 +467,7 @@ export function segmentOrders(input: string | readonly string[]): ParsedOrder[] 
     if (!value) return;
     switch (field) {
       case "name": {
-        // "■ 주문자 :윤서준 /010 5715 8415" — the phone can come inside the name value
+        // "■ 주문자 :윤서준 /010 0000 0127" — the phone can come inside the name value
         const phones = findPhones(value);
         if (phones.length && !d.phone) assign("phone", phones.join(" / "));
         const text = phones.reduce((s, p) => s.replace(p, " "), value).replace(/[,/]/g, " ").trim();
@@ -620,7 +620,7 @@ export function segmentOrders(input: string | readonly string[]): ParsedOrder[] 
       d.noteLines.push(line);
       d.rawLines.push(line);
     } else if (PHONE_RE.test(line)) {
-      // A phone number (with the name attached on the same line, e.g. "홍길순 01000000004", "김하은010 9500 9364", "강민서 (01021431123")
+      // A phone number (with the name attached on the same line, e.g. "홍길순 01000000004", "김하은010 0000 0157", "강민서 (01000000130")
       const [phone, ...others] = findPhones(line);
       const rest = [phone, ...others].reduce((s, p) => s.replace(p, " "), line).replace(/[,/]/g, " ").trim();
       // The rest is a name, or a name plus the address ("…4455호 최민서.", "오지우 … 인천 연수구 …")

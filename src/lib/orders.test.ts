@@ -241,7 +241,7 @@ describe("parsePaste — exported chat: message boundaries as order hints", () =
     `${h("9:58")}2 photos`,
     // contact first, product after (real pattern) — the product stays with this order
     `${h("9:59")}동네언니`,
-    "01088909237",
+    "01000000171",
     "",
     "전남 순천시해룡면 매안5길74-4",
     "",
@@ -255,7 +255,7 @@ describe("parsePaste — exported chat: message boundaries as order hints", () =
     `${h("10:02")}브라운55`,
     "",
     "김민서",
-    "010-2194-8913",
+    "010-0000-0126",
     "인천 미추홀구 낙섬동로7(금호타운)24동3175호",
     `${h("10:05")}한지호`,
     "",
@@ -265,8 +265,8 @@ describe("parsePaste — exported chat: message boundaries as order hints", () =
   it("one order per message, product-only messages merge forward, notices are excluded", () => {
     const { drafts, excluded } = parsePaste(EXPORT, DICT, seqIds());
     expect(drafts.map((d) => [d.groupId, d.fields.name, d.fields.phone, d.fields.addr1])).toEqual([
-      ["group-1", "동네언니", "010-8890-9237", "전남 순천시해룡면 매안5길74-4"],
-      ["group-2", "김민서", "010-2194-8913", "인천 미추홀구 낙섬동로7"],
+      ["group-1", "동네언니", "010-0000-0171", "전남 순천시해룡면 매안5길74-4"],
+      ["group-2", "김민서", "010-0000-0126", "인천 미추홀구 낙섬동로7"],
     ]);
     expect(drafts[0].raw).toContain("마스터바니");
     expect(drafts[1].raw).toContain("1828");
@@ -277,9 +277,9 @@ describe("parsePaste — exported chat: message boundaries as order hints", () =
 
 describe("source tag → vendor on the cards", () => {
   it("known tag fills the vendor of every card in the group; an unlisted short last line is flagged", () => {
-    const known = draftsFromText("PXG\n골프 바지\n블랙 32\n\nPXG\n골프 바지\n블랙 34\n\n김민서 01021948913\n부산 연제구 보기로 34 보기맨션 A동 101호\n\n골마", DICT, seqIds());
+    const known = draftsFromText("PXG\n골프 바지\n블랙 32\n\nPXG\n골프 바지\n블랙 34\n\n김민서 01000000126\n부산 연제구 보기로 34 보기맨션 A동 101호\n\n골마", DICT, seqIds());
     expect(known.map((d) => [d.fields.vendor, d.newTag])).toEqual([["골마", false], ["골마", false]]);
-    const [unknown] = draftsFromText("그레이 100\n\n정예린\n010-3963-0701\n경기도 구리시 인창동43 인창해모로 614동9067호\n\n당", DICT, seqIds());
+    const [unknown] = draftsFromText("그레이 100\n\n정예린\n010-0000-0193\n경기도 구리시 인창동43 인창해모로 614동9067호\n\n당", DICT, seqIds());
     expect([unknown.fields.vendor, unknown.newTag]).toEqual(["당", true]);
   });
 });
@@ -304,15 +304,15 @@ describe("item numbers", () => {
   const card = (text: string) => draftsFromText(text, DICT, seqIds())[0];
 
   it.each([
-    ["1857\n\n그레이 66\n\n김민서 010-2194-8913\n서울 강서구 견본로 56 1402호\n\n디", ["1857"]],
-    ["1845. 그린77\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디", ["1845"]],
-    ["1814) 로고 장식 소가죽 자동벨트 (MAN) 화이트\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디", ["1814"]],
-    ["지포어 [ G / F ] 자동 마크벨트(MAN)*\n제품 / 품번  1604\n\n블랙\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디", ["1604"]],
-    ["▫️ 제품 / 품번  1372\n\n블랙  265\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n악", ["1372"]],
-    ["Pxg골프화1583\n265\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n열", ["1583"]],
-    ["1759.1760\n\n블랙 66\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디", ["1759", "1760"]],
-    ["1746스탠드백\n화이트\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디", ["1746"]],
-    ["PO52384\n말본 [ MALBON ] 여성 립밴드 세미 와이드 팬츠**\n브라운 77\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n장", ["PO52384"]],
+    ["1857\n\n그레이 66\n\n김민서 010-0000-0126\n서울 강서구 견본로 56 1402호\n\n디", ["1857"]],
+    ["1845. 그린77\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디", ["1845"]],
+    ["1814) 로고 장식 소가죽 자동벨트 (MAN) 화이트\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디", ["1814"]],
+    ["지포어 [ G / F ] 자동 마크벨트(MAN)*\n제품 / 품번  1604\n\n블랙\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디", ["1604"]],
+    ["▫️ 제품 / 품번  1372\n\n블랙  265\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n악", ["1372"]],
+    ["Pxg골프화1583\n265\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n열", ["1583"]],
+    ["1759.1760\n\n블랙 66\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디", ["1759", "1760"]],
+    ["1746스탠드백\n화이트\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디", ["1746"]],
+    ["PO52384\n말본 [ MALBON ] 여성 립밴드 세미 와이드 팬츠**\n브라운 77\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n장", ["PO52384"]],
   ])("%#", (text, numbers) => {
     const d = card(text);
     expect(d.itemNumbers).toEqual(numbers);
@@ -323,25 +323,25 @@ describe("item numbers", () => {
   });
 
   it("dates and ★ time lines don't end up in the product name", () => {
-    const d = card("9월23일\n\nPxg베이스레이\n블랙55\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n수정");
+    const d = card("9월23일\n\nPxg베이스레이\n블랙55\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n수정");
     expect(d.fields).toMatchObject({ product_name: "베이스레이", color: "블랙", size: "55" });
-    expect(card("★ 9월  21일 13시 40분\n\n➡️ 옷제목 ; 어메이징 알렉스 볼마커 벨트\n\n➡️ 성함 ; 김민서\n➡️ 전번 ; 010 2194 8913\n➡️ 주소 ; 서울 강서구 견본로 56\n\n티").fields.product_name)
+    expect(card("★ 9월  21일 13시 40분\n\n➡️ 옷제목 ; 어메이징 알렉스 볼마커 벨트\n\n➡️ 성함 ; 김민서\n➡️ 전번 ; 010 0000 0126\n➡️ 주소 ; 서울 강서구 견본로 56\n\n티").fields.product_name)
       .toBe("어메이징 알렉스 볼마커 벨트"); // (no 어메이징 in this test dictionary — the point is: no date/time)
   });
 
   it("the address keeps its numbers", () => {
-    expect(card("1857\n\n그레이 66\n\n김민서 010-2194-8913\n서울 강서구 견본로 56 1402호\n\n디").fields.addr2).toBe("1402호");
+    expect(card("1857\n\n그레이 66\n\n김민서 010-0000-0126\n서울 강서구 견본로 56 1402호\n\n디").fields.addr2).toBe("1402호");
   });
 });
 
 describe("labeled option lines (real shapes)", () => {
   it("'컬러ㅡ그레이 / 사이즈ㅡ110' under a product name", () => {
-    const [d] = draftsFromText("스웨터\n컬러ㅡ그레이\n사이즈ㅡ110\n\n정지우 010 5517 3585\n전남여수시 여문문화5길37\n\n마", DICT, seqIds());
+    const [d] = draftsFromText("스웨터\n컬러ㅡ그레이\n사이즈ㅡ110\n\n정지우 010 0000 0176\n전남여수시 여문문화5길37\n\n마", DICT, seqIds());
     expect(d.fields).toMatchObject({ product_name: "스웨터", color: "그레이", size: "110" });
   });
 
   it("'색상(사진참조)크림' + '사이즈/66' are one product, not two", () => {
-    const d = draftsFromText("주문상품/사우스케이프 사우스크로스\n라운드넥 니트 가디건\n색상(사진참조)크림\n사이즈/66\n\n신지우\n01043539251\n경기도 의왕시 오전동 해모로아파트\n600동1496호\n\n디", DICT, seqIds());
+    const d = draftsFromText("주문상품/사우스케이프 사우스크로스\n라운드넥 니트 가디건\n색상(사진참조)크림\n사이즈/66\n\n신지우\n01000000186\n경기도 의왕시 오전동 해모로아파트\n600동1496호\n\n디", DICT, seqIds());
     expect(d).toHaveLength(1);
     expect(d[0].fields).toMatchObject({ product_name: "라운드넥 니트 가디건", color: "크림", size: "66" });
   });
@@ -349,7 +349,7 @@ describe("labeled option lines (real shapes)", () => {
 
 describe("item numbers (more real shapes)", () => {
   it("item numbers after a slash or hyphen, with a variant suffix", () => {
-    const card = (line: string) => draftsFromText(`${line}\n\n김민서 010-2194-8913\n서울 강서구 견본로 56\n\n디`, DICT, seqIds())[0];
+    const card = (line: string) => draftsFromText(`${line}\n\n김민서 010-0000-0126\n서울 강서구 견본로 56\n\n디`, DICT, seqIds())[0];
     expect(card("스커트 롱스커트/1557").itemNumbers).toEqual(["1557"]);
     expect(card("OASI ALBA 니트베스트-1353").fields.product_name).toBe("OASI ALBA 니트베스트");
     expect(card("1878-1").itemNumbers).toEqual(["1878"]);
@@ -358,7 +358,7 @@ describe("item numbers (more real shapes)", () => {
 
 // Several products in one message (real shapes) → one card each, same group (= n합배)
 describe("several products in one message", () => {
-  const CONTACT_LINES = "\n\n김민서\n010-2194-8913\n서울 강서구 견본로 56\n\n디";
+  const CONTACT_LINES = "\n\n김민서\n010-0000-0126\n서울 강서구 견본로 56\n\n디";
   const items = (products: string) =>
     draftsFromText(products + CONTACT_LINES, DICT, seqIds()).map((d) => ({
       group: d.groupId, brand: d.fields.brand_short, color: d.fields.color, size: d.fields.size, note: d.fields.note,
@@ -400,7 +400,7 @@ describe("several products in one message", () => {
 
 describe("labeled option lines (English)", () => {
   it("English option labels (Color / Size) describe one product", () => {
-    const d = draftsFromText("여성 하이브리드 다운 자켓\nColor : 그레이\nSize : 66\n\n김민서\n010-2194-8913\n서울 강서구 견본로 56\n\n디", DICT, seqIds());
+    const d = draftsFromText("여성 하이브리드 다운 자켓\nColor : 그레이\nSize : 66\n\n김민서\n010-0000-0126\n서울 강서구 견본로 56\n\n디", DICT, seqIds());
     expect(d).toHaveLength(1);
     expect(d[0].fields).toMatchObject({ color: "그레이", size: "66" });
   });
@@ -414,8 +414,8 @@ describe("merge suggestions (n합배 across messages)", () => {
 
   it("same name + phone + address + tag in one paste → suggest one group", () => {
     const { drafts, merges } = paste(
-      order("9:00", "블랙 66", "김민서", "010-2194-8913", "서울 강서구 견본로 56 3층"),
-      order("9:05", "화이트 55", "김민서", "010 2194 8913", "서울 강서구  견본로 56, 3층"),
+      order("9:00", "블랙 66", "김민서", "010-0000-0126", "서울 강서구 견본로 56 3층"),
+      order("9:05", "화이트 55", "김민서", "010 0000 0126", "서울 강서구  견본로 56, 3층"),
     );
     expect(drafts.map((d) => d.groupId)).toEqual(["group-1", "group-2"]);
     expect(merges).toEqual([{ groupId: "group-2", intoGroupId: "group-1", reason: "same-contact", message: "" }]);
@@ -423,33 +423,33 @@ describe("merge suggestions (n합배 across messages)", () => {
 
   it("the same phone alone (a vendor's shared number) is never merged", () => {
     const { merges } = paste(
-      order("9:00", "블랙 66", "김민서", "010-5715-8415", "서울 강서구 견본로 56", "티"),
-      order("9:05", "화이트 55", "이서준", "010-5715-8415", "부산 연제구 보기로 34", "티"),
+      order("9:00", "블랙 66", "김민서", "010-0000-0127", "서울 강서구 견본로 56", "티"),
+      order("9:05", "화이트 55", "이서준", "010-0000-0127", "부산 연제구 보기로 34", "티"),
     );
     expect(merges).toEqual([]);
   });
 
   it("same contact on different days is not suggested (a repeat customer, not one parcel)", () => {
     const { merges } = paste(
-      order("9:00", "블랙 66", "김민서", "010-2194-8913", "서울 강서구 견본로 56"),
-      `Sep 25, 2026 at 9:00 AM, 직원A : 화이트 55\n\n김민서\n010-2194-8913\n서울 강서구 견본로 56\n\n디`,
+      order("9:00", "블랙 66", "김민서", "010-0000-0126", "서울 강서구 견본로 56"),
+      `Sep 25, 2026 at 9:00 AM, 직원A : 화이트 55\n\n김민서\n010-0000-0126\n서울 강서구 견본로 56\n\n디`,
     );
     expect(merges).toEqual([]);
   });
 
   it("an order that says 합배 → suggest the nearest earlier order with the same name (the address may differ)", () => {
     const { merges } = paste(
-      order("9:00", "블랙 66", "김민서", "010-2194-8913", "서울 강서구 견본로 56"),
-      order("9:02", "화이트 55", "이서준", "010-5715-8415", "부산 연제구 보기로 34"),
-      order("9:05", "77 그레이", "김민서", "010-2194-8913", "서울 강서구 화곡로 61", "마", "합배부탁드려용"),
+      order("9:00", "블랙 66", "김민서", "010-0000-0126", "서울 강서구 견본로 56"),
+      order("9:02", "화이트 55", "이서준", "010-0000-0127", "부산 연제구 보기로 34"),
+      order("9:05", "77 그레이", "김민서", "010-0000-0126", "서울 강서구 화곡로 61", "마", "합배부탁드려용"),
     );
     expect(merges).toEqual([{ groupId: "group-3", intoGroupId: "group-1", reason: "hapbae", message: "합배부탁드려용" }]);
   });
 
   it("합배 with no earlier order of that name → no guess; the person picks the order on the card", () => {
     const { merges } = paste(
-      order("9:00", "블랙 66", "김민서", "010-2194-8913", "서울 강서구 견본로 56"),
-      order("9:05", "77 그레이", "이서준", "010-5715-8415", "부산 연제구 보기로 34", "마", "합배부탁드려용"),
+      order("9:00", "블랙 66", "김민서", "010-0000-0126", "서울 강서구 견본로 56"),
+      order("9:05", "77 그레이", "이서준", "010-0000-0127", "부산 연제구 보기로 34", "마", "합배부탁드려용"),
     );
     expect(merges).toEqual([{ groupId: "group-2", intoGroupId: null, reason: "hapbae", message: "합배부탁드려용" }]);
   });
@@ -457,7 +457,7 @@ describe("merge suggestions (n합배 across messages)", () => {
   it("a message that is only a 합배 request is not a card: the same-name orders above it are suggested as one group", () => {
     const { drafts, merges, excluded } = paste(
       order("9:00", "블랙 66", "박도윤", "010-3333-4444", "부산 연제구 보기로 34", "장"),
-      order("9:02", "블랙 66", "김민서", "010-2194-8913", "서울 강서구 견본로 56"),
+      order("9:02", "블랙 66", "김민서", "010-0000-0126", "서울 강서구 견본로 56"),
       order("9:05", "화이트 55", "박도윤", "010-3333-4444", "부산 연제구 반송로 90", "장"),
       `${h("9:06")}박도윤\n\n합배!!!`,
     );

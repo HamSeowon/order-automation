@@ -21,7 +21,7 @@ const PASTE = [
   "화이트 55",
   "",
   "김민서",
-  "010-2194-8913",
+  "010-0000-0126",
   "서울 강서구 화곡로 55 3층",
   "",
   "오늘 꼭 보내주세요",
@@ -30,7 +30,7 @@ const PASTE = [
   "Sep 23, 2026 at 9:05 AM, 직원A : 지포어 모자 네이비 2개",
   "",
   "김민서",
-  "010-2194-8913",
+  "010-0000-0126",
   "서울 강서구 화곡로 55 3층",
   "",
   "디",
@@ -44,7 +44,7 @@ describe("order cards (one card = one parcel = one order group)", () => {
     expect(a.groupId).toBe("g-1");
     expect(a.shared).toMatchObject({
       name: "김민서",
-      phone: "010-2194-8913",
+      phone: "010-0000-0126",
       addr1: "서울 강서구 화곡로 55",
       vendor: "디",
       note: "오늘 꼭 보내주세요",
