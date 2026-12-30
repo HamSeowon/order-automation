@@ -9,8 +9,8 @@ import { excelProductName } from "./orders";
 const base: InvoiceSource = {
   name: "홍길동",
   phone: "010-1234-5678",
-  addr1: "경기 양주시 옥정동로3길 38",
-  addr2: "301호",
+  addr1: "경기 양주시 샘플로3길 78",
+  addr2: "101호",
   brand_short: "피",
   brand_raw: "피피",
   product_name: "신 아워글래스핏 카라",
@@ -38,7 +38,7 @@ describe("invoiceRow", () => {
     expect(invoiceRow(base)).toEqual([
       "홍길동 (굿1)",
       "010 1234 5678",
-      "경기 양주시 옥정동로3길 38, 301호",
+      "경기 양주시 샘플로3길 78, 101호",
       "피-신 아워글래스핏 카라-블랙 M",
       "굿1",
     ]);
@@ -55,7 +55,7 @@ describe("invoiceRow", () => {
   });
 
   it("omits the comma when there's no rest-of-address", () => {
-    expect(invoiceRow({ ...base, addr2: "" })[2]).toBe("경기 양주시 옥정동로3길 38");
+    expect(invoiceRow({ ...base, addr2: "" })[2]).toBe("경기 양주시 샘플로3길 78");
   });
 });
 
@@ -93,7 +93,7 @@ describe("buildInvoiceWorkbook", () => {
     expect(ws["!ref"]).toBe("A1:E2");
     expect(XLSX.utils.sheet_to_json(ws, { header: 1 })).toEqual([
       invoiceRow(base),
-      ["김영희 (굿1)", "01011112222", "경기 양주시 옥정동로3길 38, 301호", "피-신 아워글래스핏 카라-블랙 M  (부재시 경비실)", "굿1"],
+      ["김영희 (굿1)", "01011112222", "경기 양주시 샘플로3길 78, 101호", "피-신 아워글래스핏 카라-블랙 M  (부재시 경비실)", "굿1"],
     ]);
     // Check the phone number wasn't coerced into a number (leading zero preserved)
     for (const addr of ["A1", "B1", "C1", "D1", "E1", "B2"]) expect(ws[addr].t).toBe("s");
@@ -117,7 +117,7 @@ describe("n합배: one label row per order group", () => {
 
   it("2 products of one group → 1 row, D = '2합배-' + product names joined by ', '", () => {
     expect(invoiceRows([pants, skirt])).toEqual([
-      ["홍길동 (굿1)", "010 1234 5678", "경기 양주시 옥정동로3길 38, 301호", "2합배-지포-팬츠-블랙 66, 말본-스커트-화이트 55", "굿1"],
+      ["홍길동 (굿1)", "010 1234 5678", "경기 양주시 샘플로3길 78, 101호", "2합배-지포-팬츠-블랙 66, 말본-스커트-화이트 55", "굿1"],
     ]);
   });
 

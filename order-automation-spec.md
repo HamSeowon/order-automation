@@ -1,14 +1,14 @@
 # **Order Semi-Automation System — Planning Document**
 
 This is the planning document for Claude Code to reference when starting implementation. 
-   Background: we are semi-automating the order-handling process of my father's wholesale/retail business.
+   Background: we are semi-automating the order-handling process of a wholesale/retail business.
    Note: the app's UI is in Korean. Korean strings in this document (UI labels, button names, message labels, file names) are literal values and must be kept as-is.
 
 ---
 
 ## **1. Background and Problem Definition**
 
-* My father receives orders separately from **10–20 regional merchant KakaoTalk group chats**.
+* The owner receives orders separately from **10–20 regional merchant KakaoTalk group chats**.
 * He manually collects the orders from each chat and posts a cleaned-up version to **a single group chat that the staff read**.
 * The organized orders are ultimately managed in an **Excel file** (an existing fixed template).
 * Product names often arrive as photos, so a person has to type them in manually. By convention, brand names are written in a shortened form (e.g. `Apple` → `AP`).
@@ -21,7 +21,7 @@ This is the planning document for Claude Code to reference when starting impleme
 
 | Item | Details |
 | ----- | ----- |
-| Number of users | Up to 5 (my father + staff) |
+| Number of users | Up to 5 (owner + staff) |
 | Concurrent use | Required — several people must be able to enter orders from different chats at the same time |
 | Expected order volume | Not yet confirmed (orders come in steadily every day; scale will be learned during operation) |
 | Existing Excel template | Fixed: 4 columns — **Name / Phone number / Address / Product name**. Product name is a `Brand-ProductName-Color-Size` combination |

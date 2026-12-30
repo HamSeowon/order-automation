@@ -70,7 +70,7 @@ const ADDR_START_RE = new RegExp(
     String.raw`|^[가-힣]{1,4}시\s*[가-힣0-9]*?(구|군|읍|면|동|로|길)(\s|\d|$)` +
     String.raw`|^[가-힣]{1,3}구\s+[가-힣0-9]+(로|길|동)`,
 );
-// Road name + building number (e.g. 백제고분로 212, 화곡로 55, 중앙로123번길 45, 반송로 88-1, 위례성대로 27번지,
+// Road name + building number (e.g. 가나로 12, 견본로 56, 중앙로123번길 45, 보기로 34-1, 샘플대로 27번지,
 // 이촌로61길39, 백자로 94길 59 — the road's own "61길" is part of the name, the building number comes after)
 // A number followed by 동/호/층 is a building/unit number, not a road's building number ("인창해모로 614동")
 const ROAD_NUMBER_RE = /[가-힣A-Za-z0-9](?:로|길)(?:\s*\d+(?:번|가)?길)?\s*\d+(?:-\d+)?(?:번지)?(?![\d동호층가])/;
@@ -169,7 +169,7 @@ const LABELS: [RegExp, Field][] = [
 
 // Leading bullets/emoji before a label: "➡️ 성함 ;", "■ 주문자 :", "✔️상품명:", "*이름:", "🔹 연락처 :"
 const LABEL_PREFIX = String.raw`[\s\p{Extended_Pictographic}️⃣■□▪▫◆◇●○•·▶►→>\-*#✔✓]*`;
-// Matches forms like "➡️ 성함 ; 최유리", "- 주소: ...", "▶전번 : ..."
+// Matches forms like "➡️ 성함 ; 홍길순", "- 주소: ...", "▶전번 : ..."
 // also numbered ("1.성함 : …", "2) 주소: …") and with a period ("주소. 경기 …" — only label words are accepted as keys)
 const LABEL_LINE_RE = new RegExp(String.raw`^${LABEL_PREFIX}(?:\d+\s*[.)]\s*)?([가-힣A-Za-z\s/]{1,15}?)\s*[;:：.]\s*(.*)$`, "u");
 // A recipient label on its own line with nothing after it ("받는이", "✔받는사람", "받으시는분") — only marks where the
@@ -358,7 +358,7 @@ const hasContact = (d: Draft) => !!(d.name || d.phone || d.addrLines.length);
 
 function looksLikeAddressContinuation(line: string, d: Draft, prevWasAddr: boolean, directlyUnder: boolean): boolean {
   if (d.addrLines.length === 0) return false;
-  // If the road name + number hasn't appeared yet, the next address line continues it (e.g. "서울시 송파구" / "백제고분로 212 ...") —
+  // If the road name + number hasn't appeared yet, the next address line continues it (e.g. "서울시 송파구" / "가나로 12 ...") —
   // but only right after the address (blank lines allowed) or when it looks like an address detail, and never a lone name,
   // so a tag or remark further down isn't glued onto an address that simply has no road number
   const sofar = d.addrLines.join(" ");
@@ -620,7 +620,7 @@ export function segmentOrders(input: string | readonly string[]): ParsedOrder[] 
       d.noteLines.push(line);
       d.rawLines.push(line);
     } else if (PHONE_RE.test(line)) {
-      // A phone number (with the name attached on the same line, e.g. "최유리 01024567890", "김하은010 9500 9364", "강민서 (01021431123")
+      // A phone number (with the name attached on the same line, e.g. "홍길순 01000000004", "김하은010 9500 9364", "강민서 (01021431123")
       const [phone, ...others] = findPhones(line);
       const rest = [phone, ...others].reduce((s, p) => s.replace(p, " "), line).replace(/[,/]/g, " ").trim();
       // The rest is a name, or a name plus the address ("…4455호 최민서.", "오지우 … 인천 연수구 …")
